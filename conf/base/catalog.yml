@@ -1,0 +1,81 @@
+# ============================================================
+# FINANCIAL RISK — KEDRO DATA CATALOG
+# ============================================================
+
+# ─── 01_raw ─────────────────────────────────────────────────
+loreal_raw:
+  type: pandas.CSVDataset
+  filepath: data/01_raw/loreal.csv
+
+macro_raw:
+  type: pandas.CSVDataset
+  filepath: data/01_raw/macro.csv
+
+# ─── 02_intermediate ────────────────────────────────────────
+log_returns:
+  type: pandas.ParquetDataset
+  filepath: data/02_intermediate/log_returns.parquet
+  versioned: true
+
+macro_clean:
+  type: pandas.ParquetDataset
+  filepath: data/02_intermediate/macro_clean.parquet
+  versioned: true
+
+stationarity_report:
+  type: pandas.CSVDataset
+  filepath: data/02_intermediate/stationarity_report.csv
+
+# ─── 03_primary ─────────────────────────────────────────────
+har_features:
+  type: pandas.ParquetDataset
+  filepath: data/03_primary/har_features.parquet
+  versioned: true
+
+macro_lags:
+  type: pandas.ParquetDataset
+  filepath: data/03_primary/macro_lags.parquet
+  versioned: true
+
+# ─── 06_models ──────────────────────────────────────────────
+arima_model:
+  type: pickle.PickleDataset
+  filepath: data/06_models/arima_model.pkl
+  versioned: true
+
+garch_model:
+  type: pickle.PickleDataset
+  filepath: data/06_models/garch_model.pkl
+  versioned: true
+
+gjr_garch_model:
+  type: pickle.PickleDataset
+  filepath: data/06_models/gjr_garch_model.pkl
+
+bvar_model:
+  type: pickle.PickleDataset
+  filepath: data/06_models/bvar_model.pkl
+  versioned: true
+
+# ─── 07_reporting ───────────────────────────────────────────
+forecast_results:
+  type: pandas.ParquetDataset
+  filepath: data/07_reporting/forecast_results.parquet
+
+var_backtest_report:
+  type: pandas.CSVDataset
+  filepath: data/07_reporting/var_backtest_report.csv
+
+model_comparison:
+  type: pandas.CSVDataset
+  filepath: data/07_reporting/model_comparison.csv
+
+volatility_plot:
+  type: matplotlib.MatplotlibWriter
+  filepath: data/07_reporting/volatility_conditional.png
+  versioned: true
+
+var_violations_plot:
+  type: matplotlib.MatplotlibWriter
+  filepath: data/07_reporting/var_violations.png
+  versioned: true
